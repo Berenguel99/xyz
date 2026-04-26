@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berenguel</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #1a1a18;
+      --muted: #888880;
+      --faint: #aaaaaa;
+      --line: #e0e0da;
+      --bg: #fafaf8;
+      --serif: 'EB Garamond', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 2rem 3rem;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--serif);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    /* Burger (mobile) */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--ink);
+      transition: all 0.25s;
+    }
+
+    /* ── PAGES ── */
+    .page {
+      display: none;
+      padding: 9rem 3rem 5rem;
+      max-width: 860px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .page.active { display: block; }
+
+    /* ── HOME ── */
+    #home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 9rem;
+    }
+
+    .home-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 3rem;
+      font-weight: 400;
+    }
+
+    .bio {
+      font-size: 1.4rem;
+      line-height: 1.8;
+      color: var(--ink);
+      font-weight: 400;
+      max-width: 640px;
+    }
+
+    .bio .aside {
+      color: var(--muted);
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-title {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 0.5px solid var(--line);
+      font-weight: 400;
+    }
+
+    /* ── LIST ITEMS ── */
+    .list-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid var(--line);
+    }
+
+    .item-date {
+      font-size: 0.78rem;
+      color: var(--faint);
+      letter-spacing: 0.06em;
+      padding-top: 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-body {}
+
+    .item-title {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .item-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .item-link {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--line);
+      margin-top: 0.4rem;
+      display: inline-block;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .item-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* ── CONTACTOS ── */
+    .contact-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+      padding: 1.25rem 0;
+      border-bottom: 0.5px solid var(--line);
+    }
+
+    .contact-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--faint);
+      min-width: 90px;
+      flex-shrink: 0;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .contact-value a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--line);
+      transition: border-color 0.2s;
+    }
+
+    .contact-value a:hover {
+      border-color: var(--ink);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 680px) {
+      nav { padding: 1.5rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); justify-content: center; align-items: center; gap: 2.5rem; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1rem; }
+      .burger { display: flex; }
+      .page { padding: 7rem 1.5rem 4rem; }
+      .bio { font-size: 1.15rem; }
+      .list-item { grid-template-columns: 70px 1fr; gap: 0 1rem; }
+      .contact-line { gap: 1rem; }
+      .contact-label { min-width: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#home" onclick="show('home')">Berenguel</a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#performances" onclick="show('performances')" id="nav-performances">Performances</a></li>
+    <li><a href="#releases"     onclick="show('releases')"     id="nav-releases">Releases</a></li>
+    <li><a href="#press"        onclick="show('press')"        id="nav-press">Press</a></li>
+    <li><a href="#contactos"    onclick="show('contactos')"    id="nav-contactos">Contactos</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <p class="home-label">Música &amp; Performance Sonora</p>
+  <p class="bio">
+    Berenguel é um artista sonoro e performer cuja prática explora os limites entre o acústico e o electrónico.
+    <span class="aside">O corpo como instrumento, o espaço como partitura.</span>
+  </p>
+</section>
+
+<!-- PERFORMANCES -->
+<section class="page" id="performances">
+  <p class="section-title">Performances</p>
+
+  <!-- Exemplo de item — duplica este bloco para adicionar mais -->
+  <div class="list-item">
+    <div class="item-date">2025</div>
+    <div class="item-body">
+      <div class="item-title">Título da Performance</div>
+      <div class="item-sub">Nome do Local · Cidade, País</div>
+    </div>
+  </div>
+
+  <div class="list-item">
+    <div class="item-date">2024</div>
+    <div class="item-body">
+      <div class="item-title">Título da Performance</div>
+      <div class="item-sub">Nome do Local · Cidade, País</div>
+    </div>
+  </div>
+
+  <div class="list-item">
+    <div class="item-date">2023</div>
+    <div class="item-body">
+      <div class="item-title">Título da Performance</div>
+      <div class="item-sub">Nome do Local · Cidade, País</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- RELEASES -->
+<section class="page" id="releases">
+  <p class="section-title">Releases</p>
+
+  <!-- Exemplo de item -->
+  <div class="list-item">
+    <div class="item-date">2024</div>
+    <div class="item-body">
+      <div class="item-title">Título do Álbum / EP / Single</div>
+      <div class="item-sub">Editora · Formato</div>
+      <a class="item-link" href="https://bandcamp.com" target="_blank">Ouvir →</a>
+    </div>
+  </div>
+
+  <div class="list-item">
+    <div class="item-date">2022</div>
+    <div class="item-body">
+      <div class="item-title">Título do Álbum / EP / Single</div>
+      <div class="item-sub">Editora · Formato</div>
+      <a class="item-link" href="https://bandcamp.com" target="_blank">Ouvir →</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- PRESS -->
+<section class="page" id="press">
+  <p class="section-title">Press</p>
+
+  <!-- Exemplo de item -->
+  <div class="list-item">
+    <div class="item-date">2024</div>
+    <div class="item-body">
+      <div class="item-title">Nome da Publicação</div>
+      <div class="item-sub">Título do artigo ou texto</div>
+      <a class="item-link" href="#" target="_blank">Ler →</a>
+    </div>
+  </div>
+
+  <div class="list-item">
+    <div class="item-date">2023</div>
+    <div class="item-body">
+      <div class="item-title">Nome da Publicação</div>
+      <div class="item-sub">Título do artigo ou texto</div>
+      <a class="item-link" href="#" target="_blank">Ler →</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACTOS -->
+<section class="page" id="contactos">
+  <p class="section-title">Contactos</p>
+
+  <p class="contact-intro">Para booking, colaborações ou imprensa, entra em contacto.</p>
+
+  <div class="contact-line">
+    <span class="contact-label">Email</span>
+    <span class="contact-value"><a href="mailto:email@exemplo.com">email@exemplo.com</a></span>
+  </div>
+  <div class="contact-line">
+    <span class="contact-label">Instagram</span>
+    <span class="contact-value"><a href="https://instagram.com/berenguel" target="_blank">@berenguel</a></span>
+  </div>
+  <div class="contact-line">
+    <span class="contact-label">Booking</span>
+    <span class="contact-value"><a href="mailto:booking@exemplo.com">booking@exemplo.com</a></span>
+  </div>
+  <div class="contact-line">
+    <span class="contact-label">Bandcamp</span>
+    <span class="contact-value"><a href="https://bandcamp.com" target="_blank">berenguel.bandcamp.com</a></span>
+  </div>
+
+</section>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const page = document.getElementById(id);
+    if (page) page.classList.add('active');
+    const nav = document.getElementById('nav-' + id);
+    if (nav) nav.classList.add('active');
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function toggleMenu() {
+    document.getElementById('nav-menu').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('nav-menu').classList.remove('open');
+  }
+
+  // Handle back/forward browser nav via hash
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.replace('#', '') || 'home';
+    show(id);
+  });
+</script>
+
+</body>
+</html>
